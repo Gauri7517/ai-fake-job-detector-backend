@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>About Us</title>
+
+<!-- ✅ COMMON CSS (IMPORTANT) -->
+<link rel="stylesheet" th:href="@{/css/common.css}">
+
+<style>
+
+/* 🌌 GLOBAL */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #020617, #0f172a);
+    color: #e2e8f0;
+}
+
+/* MAIN */
+.main {
+    padding: 60px 50px;
+}
+
+/* TITLE */
+.title {
+    font-size: 56px;
+    font-weight: 600;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+}
+
+.line {
+    width: 70px;
+    height: 3px;
+    background: linear-gradient(90deg, #00ffc8, #38bdf8);
+    margin: 10px 0 40px;
+    border-radius: 10px;
+}
+
+/* GRID */
+.grid {
+    display: flex;
+    gap: 30px;
+}
+
+/* PROFILE */
+.profile {
+    width: 340px;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 25px;
+    transition: 0.4s ease;
+    border: 1px solid rgba(56,189,248,0.15);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards;
+}
+
+.profile:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px rgba(56,189,248,0.2);
+}
+
+.profile img {
+    width: 90px;
+    border-radius: 12px;
+    border: 2px solid #00ffc8;
+}
+
+.profile small {
+    color: #38bdf8;
+}
+
+/* RIGHT */
+.right {
+    flex: 1;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(12px);
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(56,189,248,0.15);
+    transition: 0.4s ease;
+    opacity: 0;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(56,189,248,0.2);
+}
+
+.card h3 {
+    color: #38bdf8;
+}
+
+/* TECH */
+.tech {
+    display: flex;
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.tech div {
+    flex: 1;
+    padding: 18px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #020617, #0f172a);
+    border: 1px solid rgba(56,189,248,0.2);
+    text-align: center;
+    transition: 0.4s;
+}
+
+.tech div:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px rgba(56,189,248,0.3);
+}
+
+/* STATS */
+.stats {
+    display: flex;
+    gap: 15px;
+}
+
+.stat {
+    flex: 1;
+    background: rgba(255,255,255,0.02);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(56,189,248,0.15);
+}
+
+.stat h2 {
+    color: #00ffc8;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ✅ HEADER -->
+<div th:replace="fragments/header :: header"></div>
+
+<div class="main">
+
+    <div class="title">About Us</div>
+    <div class="line"></div>
+
+    <div class="grid">
+
+        <!-- PROFILE -->
+        <div class="profile">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+            <h2>Gauri</h2>
+            <small>Lead Developer & Researcher</small>
+
+            <p>This project helps users detect fake job postings using AI.</p>
+            <p>Designed to protect job seekers from scams and fraud.</p>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right">
+
+            <div class="card">
+                <h3>🚀 Mission Intelligence</h3>
+                <p>
+                    A system that identifies fake job listings and protects users
+                    from scams and fraud.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>⚙️ Tech Stack</h3>
+                <div class="tech">
+                    <div>☕ Spring Boot</div>
+                    <div>💻 Java</div>
+                    <div>🔗 REST API</div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <h2 class="counter" data-target="99.2">0</h2>
+                    <p>Accuracy</p>
+                </div>
+
+                <div class="stat">
+                    <h2 class="counter" data-target="2.4">0</h2>
+                    <p>Response Time (ms)</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ✅ FOOTER -->
+<div th:replace="fragments/footer :: footer"></div>
+
+<!-- COUNTER -->
+<script>
+const counters = document.querySelectorAll('.counter');
+
+counters.forEach(counter => {
+    let target = parseFloat(counter.getAttribute('data-target'));
+    let count = 0;
+    let speed = target / 50;
+
+    function update() {
+        if (count < target) {
+            count += speed;
+            counter.innerText = count.toFixed(1);
+            requestAnimationFrame(update);
+        } else {
+            counter.innerText = target;
+        }
+    }
+
+    update();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="header">
+
+    <div class="navbar">
+<div class="logo">
+        <span class="shield">🛡</span>
+        <div class="logo-text">
+    <span class="text-light">Fake</span>
+    <span class="text-highlight">Job Detector</span>
+</div>
+    </div>
+
+      <ul class="nav-links">
+    <li><a href="/" th:classappend="${page == 'home'} ? ' active' : ''">Home</a></li>
+    <li><a href="/detect" th:classappend="${page == 'detect'} ? ' active' : ''">Detection</a></li>
+    <li><a href="/features" th:classappend="${page == 'features'} ? ' active' : ''">Features</a></li>
+    <li><a href="/about" th:classappend="${page == 'about'} ? ' active' : ''">About</a></li>
+    <li><a href="/contact" th:classappend="${page == 'contact'} ? ' active' : ''">Contact</a></li>
+</ul>
+
+       <a href="/detect" class="nav-btn">Check Now</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

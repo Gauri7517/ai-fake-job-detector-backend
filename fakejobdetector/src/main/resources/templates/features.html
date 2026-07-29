@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Features</title>
+
+<!-- ✅ SAME AS CONTACT PAGE -->
+<link rel="stylesheet" th:href="@{/css/common.css}">
+
+<style>
+/* STATS CONTAINER */
+.stats-container {
+    margin: 50px 60px;
+    padding: 25px;
+    border-radius: 14px;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    background: linear-gradient(135deg, #0b132b, #020617);
+    border: 1px solid rgba(0,255,200,0.08);
+}
+
+/* CARD */
+.stat-card {
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+/* NUMBER */
+.stat-card h2 {
+    font-size: 28px;
+    color: #00ffc8;
+    margin-bottom: 5px;
+}
+
+/* LABEL */
+.stat-card p {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #94a3b8;
+}
+
+/* HOVER EFFECT (SUBTLE) */
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+/* OPTIONAL: LIGHT DIVIDER */
+.stat-card:not(:last-child)::after {
+    content: "";
+    display: block;
+    height: 40px;
+    width: 1px;
+    background: rgba(255,255,255,0.08);
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+/* 🌌 GLOBAL */
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: radial-gradient(circle at top, #020617, #0f172a);
+    color: #e2e8f0;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 80px 20px 50px;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: 50px;
+    z-index: 2;
+    position: relative;
+}
+
+.hero span {
+    color: #00ffc8;
+}
+
+/* BIG BG TEXT */
+.hero::before {
+    content: "FEATURES";
+    position: absolute;
+    font-size: 120px;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.03);
+    letter-spacing: 10px;
+}
+
+/* SUBTEXT */
+.subtitle {
+    color: #94a3b8;
+    max-width: 600px;
+    margin: auto;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 40px 60px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.03);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid rgba(56,189,248,0.15);
+    transition: 0.4s;
+    backdrop-filter: blur(10px);
+
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 0.8s ease forwards;
+}
+
+/* DELAY */
+.card:nth-child(1){animation-delay:0.2s;}
+.card:nth-child(2){animation-delay:0.4s;}
+.card:nth-child(3){animation-delay:0.6s;}
+.card:nth-child(4){animation-delay:0.8s;}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px rgba(56,189,248,0.3);
+}
+
+/* ICON */
+.icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* TITLE */
+.card h3 {
+    color: #38bdf8;
+}
+
+/* SMALL TEXT */
+.small {
+    color: #00ffc8;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* THREAT SECTION */
+.threat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px;
+    margin: 40px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(56,189,248,0.1);
+}
+
+/* LEFT */
+.threat-left h2 {
+    font-size: 28px;
+}
+
+/* RIGHT BOX */
+.threat-box {
+    width: 140px;
+    height: 140px;
+    border: 3px solid #00ffc8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(45deg);
+    animation: glow 2s infinite alternate;
+}
+
+.threat-box h1 {
+    transform: rotate(-45deg);
+}
+
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 10px #00ffc8;
+    }
+    to {
+        box-shadow: 0 0 30px #00ffc8;
+    }
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ✅ HEADER -->
+<div th:replace="fragments/header :: header"></div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>System <span>Features</span></h1>
+    <p class="subtitle">
+        Our multi-layered intelligence engine analyzes thousands of job data points
+        to protect your digital identity from recruitment fraud.
+    </p>
+</div>
+
+<!-- FEATURES GRID -->
+<div class="grid">
+
+    <div class="card">
+        <div class="icon">🛡️</div>
+        <h3>Scam Detection</h3>
+        <p>Real-time analysis identifies suspicious job patterns.</p>
+        <div class="small">• ACTIVE MONITORING</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Fast API Response</h3>
+        <p>Get fraud detection results instantly with low latency.</p>
+        <div class="small">• LATENCY: 184ms</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">🔍</div>
+        <h3>Smart Keyword Analysis</h3>
+        <p>Detect fake patterns using NLP-based keyword scanning.</p>
+        <div class="small">• NLP ENGINE READY</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">📊</div>
+        <h3>Risk Score System</h3>
+        <p>Probability-based scoring system for job authenticity.</p>
+        <div class="small">• PRECISION: 99.8%</div>
+    </div>
+
+</div>
+<!-- STATS SECTION -->
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h2>99.2%</h2>
+        <p>ACCURACY</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>2.4ms</h2>
+        <p>RESPONSE TIME</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>1M+</h2>
+        <p>JOBS SCANNED</p>
+    </div>
+
+</div>
+
+<!-- THREAT SECTION -->
+<div class="threat">
+
+    <div class="threat-left">
+        <h2>The Threat Meter</h2>
+        <p>
+            Our system shows exact risk distribution of job listings
+            with transparent probability breakdown.
+        </p>
+    </div>
+
+    <div class="threat-box">
+        <h1>84%</h1>
+    </div>
+
+</div>
+
+<!-- ✅ FOOTER -->
+<div th:replace="fragments/footer :: footer"></div>
+<script>
+// Smooth counting animation
+document.addEventListener("DOMContentLoaded", () => {
+
+    const counters = document.querySelectorAll(".stat-card h2");
+
+    counters.forEach(counter => {
+        let text = counter.innerText;
+        let isPercent = text.includes("%");
+        let isPlus = text.includes("+");
+        
+        let number = parseFloat(text);
+        let count = 0;
+
+        let duration = 1000; // animation time
+        let step = number / (duration / 20);
+
+        let interval = setInterval(() => {
+            count += step;
+
+            if (count >= number) {
+                counter.innerText = text;
+                clearInterval(interval);
+            } else {
+                if (isPercent) {
+                    counter.innerText = count.toFixed(1) + "%";
+                } else if (isPlus) {
+                    counter.innerText = Math.floor(count) + "M+";
+                } else {
+                    counter.innerText = count.toFixed(1);
+                }
+            }
+        }, 20);
+    });
+
+});
+</script>
+</body>
+</html>

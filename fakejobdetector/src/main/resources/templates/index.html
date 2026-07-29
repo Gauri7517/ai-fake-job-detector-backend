@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Fake Job Detector</title>
+<!-- ✅ COMMON CSS (IMPORTANT) -->
+<link rel="stylesheet" th:href="@{/css/common.css}">
+<link rel="stylesheet" href="/css/home.css"> 
+
+</head>
+
+<body>
+
+<!-- 🌌 PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- HEADER -->
+<div th:replace="fragments/header :: header"></div>
+
+<!-- HERO -->
+
+<section class="hero">
+<div class="left">
+    <p class="tag"></p>
+
+    <h1>
+        Detect Fake Job <br>
+        <span>Offers Instantly</span>
+    </h1>
+
+    <p class="desc">
+        The Sentinel system uses advanced AI-powered pattern recognition
+        to identify fraudulent job postings and protect seekers.
+    </p>
+
+    <div class="buttons">
+        <a href="/detect" class="primary">Get Started</a>
+<a href="/detect" class="secondary">Learn More</a>
+
+    </div>
+</div>
+
+<div class="right">
+    <div class="lock-box">🔒</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+<h2>Advanced Protection Layers</h2>
+
+<div class="cards">
+<div class="card">
+    <h3>⚡ Detect Scams Fast</h3>
+    <p>AI scans suspicious patterns instantly.</p>
+</div>
+
+<div class="card">
+    <h3>🔍 Smart Keyword Analysis</h3>
+    <p>Detects risky phrases and fraud signals.</p>
+</div>
+
+<div class="card">
+    <h3>🛡 Risk Score System</h3>
+    <p>Generates probability-based risk score.</p>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+
+<h2>Check your job posting now and stay safe</h2>
+
+<p>
+Don’t let your personal data fall into the wrong hands.
+Our Sentinel AI verifies your opportunity instantly.
+</p>
+
+<a href="/detect" class="cta-btn">Analyze Job Now</a>
+
+<div class="stats">
+<div>
+<h3>5M+</h3>
+<p>Jobs Analyzed</p>
+</div>
+
+<div>
+<h3>99%</h3>
+<p>Accuracy</p>
+</div>
+
+<div>
+<h3>24/7</h3>
+<p>Monitoring</p>
+</div>
+</div>
+
+</section>
+
+<!-- ✅ FINAL THREAT (ONLY THIS ONE KEEP) -->
+<section class="threat">
+
+<!-- LEFT ARC -->
+<div class="meter-card">
+
+    <div class="arc-wrapper">
+        <div class="arc"></div>
+
+        <div class="arc-center">
+            <p>THREAT LEVEL</p>
+            <h1>High</h1>
+            <div class="bars">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- RIGHT TEXT -->
+<div class="threat-text">
+
+<p class="mini">VISUAL INTELLIGENCE</p>
+<h2>Intuitive Threat Metrics</h2>
+
+<p>
+Our Threat Meter provides immediate visual feedback.
+We don’t just tell you it’s a scam, we show you why.
+By analyzing over 40 data points, we map risk clearly.
+</p>
+
+<ul>
+<li>✔ Domain Reputation Check</li>
+<li>✔ Contact Info Verification</li>
+<li>✔ Historical Fraud Comparison</li>
+</ul>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<div th:replace="fragments/footer :: footer"></div>
+
+<!-- JS -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Stats animation
+    document.querySelectorAll(".stats h3").forEach(stat => {
+        let text = stat.innerText;
+        let num = parseFloat(text);
+        let count = 0;
+
+        let interval = setInterval(() => {
+            count += num / 40;
+
+            if (count >= num) {
+                stat.innerText = text;
+                clearInterval(interval);
+            } else {
+                stat.innerText = Math.floor(count) + 
+                (text.includes("%") ? "%" : text.includes("M") ? "M+" : "");
+            }
+        }, 20);
+    });
+
+});
+</script>
+
+</body>
+</html>

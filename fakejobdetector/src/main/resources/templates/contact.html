@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Contact Us</title>
+
+<link rel="stylesheet" th:href="@{/css/common.css}">
+<link rel="stylesheet" href="/css/home.css">
+
+<style>
+
+/* MAIN WRAPPER (IMPORTANT) */
+main {
+    flex: 1;
+}
+
+/* 🌌 GLOBAL */
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: radial-gradient(circle at top, #020617, #0f172a);
+    color: #e2e8f0;
+}
+
+/* CONTAINER */
+.container {
+    display: flex;
+    padding: 60px;
+    gap: 40px;
+}
+
+/* LEFT */
+.left {
+    flex: 1;
+    animation: slideIn 1s ease;
+}
+
+.left h1 {
+    font-size: 50px;
+}
+
+.left span {
+    color: #00ffc8;
+}
+
+.left p {
+    font-size: 16px;
+    color: #94a3b8;
+}
+
+/* FORM */
+.form-box {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 15px;
+    animation: fadeIn 1.5s ease;
+    border: 1px solid rgba(56,189,248,0.15);
+}
+
+input, textarea {
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: white;
+}
+
+input:focus, textarea:focus {
+    border-color: #00ffc8;
+    outline: none;
+}
+
+/* BUTTON */
+.send-btn {
+    background: linear-gradient(90deg,#00ffc8,#38bdf8);
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.send-btn:hover {
+    transform: scale(1.05);
+}
+
+/* TOAST */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(90deg,#00ffc8,#38bdf8);
+    color: #020617;
+    padding: 15px 25px;
+    border-radius: 10px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.5s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ANIMATION */
+@keyframes slideIn {
+    from { transform: translateX(-50px); opacity:0;}
+    to { transform: translateX(0); opacity:1;}
+}
+
+@keyframes fadeIn {
+    from { opacity:0;}
+    to { opacity:1;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+<main>  <!-- 🔥 IMPORTANT -->
+
+<div class="container">
+
+    <div class="left">
+        <h1>Contact <span>Us</span></h1>
+        <p>Reach out for fake job detection support or partnership.</p>
+
+        <p>📧 support@fakejobdetector.com</p>
+        <p>📞 +91 98765 43210</p>
+        <p>📍 Pune, India</p>
+    </div>
+
+    <div class="form-box">
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <textarea rows="5" placeholder="Your Message..." required></textarea>
+
+            <button class="send-btn">Send Message 🚀</button>
+        </form>
+    </div>
+
+</div>
+
+</main>
+
+<div id="toast" class="toast">
+    ✅ Message Sent Successfully!
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const toast = document.getElementById("toast");
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
